@@ -180,7 +180,7 @@ def parse_stellar_column(series: pd.Series) -> pd.DataFrame:
     Returns a DataFrame with columns: spectral_type, temp_subtype, lum_class, mount_wilson.
     """
     parsed = series.apply(parse_stellar)
-    return pd.DataFrame(list(parsed))
+    return pd.DataFrame(list(parsed), index=series.index)
 
 
 # --- Demo ---
